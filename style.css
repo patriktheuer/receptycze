@@ -1,0 +1,133 @@
+/* Základní nastavení a tmavì žluté barvy */
+:root {
+    --dark-yellow: #b8860b;       /* Tmavá hoøèicová */
+    --light-dark-yellow: #daa520; /* Jasnìjší hoøèicová pro efekty */
+    --bg-dark: #1a1508;           /* Tmavé pozadí webu */
+    --card-bg: #2a220d;           /* Pozadí karty receptu */
+    --text-light: #f5f0e1;        /* Svìtlý text */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    color: var(--light-dark-yellow);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Styl pro hlavní tlaèítko */
+.btn-recepty {
+    background-color: var(--dark-yellow);
+    color: #000;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
+}
+
+.btn-recepty:hover {
+    background-color: var(--light-dark-yellow);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(218, 165, 32, 0.5);
+}
+
+/* Kontejner pro recepty (møížka) */
+.recepty-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 40px;
+    display: none; /* Skryté v základu, JS ho pøepne na grid */
+}
+
+/* Karta receptu (klikatelná) */
+.recept-karta {
+    background-color: var(--card-bg);
+    border: 1px solid var(--dark-yellow);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+}
+
+.recept-karta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(184, 134, 11, 0.2);
+}
+
+.recept-karta h3 {
+    color: var(--light-dark-yellow);
+    margin-top: 0;
+    padding-right: 30px; /* Prostor pro šipku */
+}
+
+/* Malá nápovìda pro rozkliknutí */
+.recept-karta::after {
+    content: "¡";
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--light-dark-yellow);
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+/* Otoèení šipky, když je recept otevøený */
+.recept-karta.active::after {
+    content: "^";
+}
+
+.recept-karta ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.recept-karta li {
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+/* Skrytá sekce s postupem */
+.postup-sekce {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, margin-top 0.3s ease;
+}
+
+/* Když kartu aktivujeme, postup se plynule rozbalí */
+.recept-karta.active .postup-sekce {
+    max-height: 500px; /* Dostateèná výška pro text postupu */
+    margin-top: 15px;
+    border-top: 1px solid rgba(218, 165, 32, 0.2);
+    padding-top: 15px;
+}
+
+.postup-sekce p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #e0dcd0;
+    margin: 0;
+}
